@@ -1,6 +1,5 @@
 package dev.hazegh.demo_hexagonal_architecture.application.service;
 
-import dev.hazegh.demo_hexagonal_architecture.domain.exception.InvalidTaskStateException;
 import dev.hazegh.demo_hexagonal_architecture.domain.exception.TaskNotFoundException;
 import dev.hazegh.demo_hexagonal_architecture.domain.model.Task;
 import dev.hazegh.demo_hexagonal_architecture.domain.model.TaskStatus;
@@ -22,13 +21,13 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
-class TaskServiceImplTest {
+class TaskServicePortAdapterTest {
 
     @Mock
     private TaskRepository taskRepository;
 
     @InjectMocks
-    private TaskServiceImpl taskService;
+    private TaskServicePortAdapter taskService;
 
     private Task sampleTask;
     private UUID taskId;

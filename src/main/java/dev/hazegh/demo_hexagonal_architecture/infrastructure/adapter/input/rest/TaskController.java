@@ -1,6 +1,6 @@
 package dev.hazegh.demo_hexagonal_architecture.infrastructure.adapter.input.rest;
 
-import dev.hazegh.demo_hexagonal_architecture.application.port.input.TaskService;
+import dev.hazegh.demo_hexagonal_architecture.application.port.input.TaskServicePort;
 import dev.hazegh.demo_hexagonal_architecture.domain.model.Task;
 import dev.hazegh.demo_hexagonal_architecture.infrastructure.adapter.input.rest.dto.ChangeStatusRequest;
 import dev.hazegh.demo_hexagonal_architecture.infrastructure.adapter.input.rest.dto.CreateTaskRequest;
@@ -19,21 +19,21 @@ import java.util.stream.Collectors;
 @RequestMapping("/api/tasks")
 public class TaskController {
 
-    private final TaskService taskService;
+    private final TaskServicePort taskServicePort;
 
-    public TaskController(TaskService taskService) {
-        this.taskService = taskService;
+    public TaskController(TaskServicePort taskServicePort) {
+        this.taskServicePort = taskServicePort;
     }
 
     @PostMapping
     public ResponseEntity<TaskResponse> createTask(@Valid @RequestBody CreateTaskRequest request) {
-        Task task = taskService.createTask(request.getTitle(), request.getDescription());
+        Task task = taskServicePort.createTask(request.getTitle(), request.getDescription());
         return ResponseEntity.status(HttpStatus.CREATED).body(TaskResponse.fromDomain(task));
     }
 
     @GetMapping
     public ResponseEntity<List<TaskResponse>> getAllTasks() {
-        List<TaskResponse> tasks = taskService.getAllTasks().stream()
+        List<TaskResponse> tasks = taskServicePort.getAllTasks().stream()
                 .map(TaskResponse::fromDomain)
                 .collect(Collectors.toList());
         return ResponseEntity.ok(tasks);
@@ -41,7 +41,7 @@ public class TaskController {
 
     @GetMapping("/{id}")
     public ResponseEntity<TaskResponse> getTask(@PathVariable UUID id) {
-        Task task = taskService.getTask(id);
+        Task task = taskServicePort.getTask(id);
         return ResponseEntity.ok(TaskResponse.fromDomain(task));
     }
 
@@ -49,13 +49,13 @@ public class TaskController {
     public ResponseEntity<TaskResponse> updateTask(
             @PathVariable UUID id,
             @Valid @RequestBody UpdateTaskRequest request) {
-        Task task = taskService.updateTask(id, request.getTitle(), request.getDescription());
+        Task task = taskServicePort.updateTask(id, request.getTitle(), request.getDescription());
         return ResponseEntity.ok(TaskResponse.fromDomain(task));
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteTask(@PathVariable UUID id) {
-        taskService.deleteTask(id);
+        taskServicePort.deleteTask(id);
         return ResponseEntity.noContent().build();
     }
 
@@ -63,7 +63,7 @@ public class TaskController {
     public ResponseEntity<TaskResponse> changeStatus(
             @PathVariable UUID id,
             @Valid @RequestBody ChangeStatusRequest request) {
-        Task task = taskService.changeStatus(id, request.getStatus());
+        Task task = taskServicePort.changeStatus(id, request.getStatus());
         return ResponseEntity.ok(TaskResponse.fromDomain(task));
     }
 }

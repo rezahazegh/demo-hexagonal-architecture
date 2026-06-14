@@ -1,6 +1,6 @@
 package dev.hazegh.demo_hexagonal_architecture.application.service;
 
-import dev.hazegh.demo_hexagonal_architecture.application.port.input.TaskService;
+import dev.hazegh.demo_hexagonal_architecture.application.port.input.TaskServicePort;
 import dev.hazegh.demo_hexagonal_architecture.domain.exception.InvalidTaskStateException;
 import dev.hazegh.demo_hexagonal_architecture.domain.exception.TaskNotFoundException;
 import dev.hazegh.demo_hexagonal_architecture.domain.model.Task;
@@ -14,11 +14,11 @@ import java.util.UUID;
 
 @Service
 @Transactional
-public class TaskServiceImpl implements TaskService {
+public class TaskServicePortAdapter implements TaskServicePort {
 
     private final TaskRepository taskRepository;
 
-    public TaskServiceImpl(TaskRepository taskRepository) {
+    public TaskServicePortAdapter(TaskRepository taskRepository) {
         this.taskRepository = taskRepository;
     }
 

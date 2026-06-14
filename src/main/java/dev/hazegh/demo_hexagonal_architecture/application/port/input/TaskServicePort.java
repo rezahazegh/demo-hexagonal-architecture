@@ -6,7 +6,7 @@ import dev.hazegh.demo_hexagonal_architecture.domain.model.TaskStatus;
 import java.util.List;
 import java.util.UUID;
 
-public interface TaskService {
+public interface TaskServicePort {
     Task createTask(String title, String description);
     
     Task updateTask(UUID id, String title, String description);

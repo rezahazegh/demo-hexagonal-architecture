@@ -410,11 +410,11 @@ You can add a CLI adapter without changing domain or application:
 ```java
 @Component
 public class TaskCliAdapter implements CommandLineRunner {
-    private final TaskService taskService;
+    private final TaskService taskServicePort;
     
     @Override
     public void run(String... args) {
-        Task task = taskService.createTask("CLI Task", "Created from CLI");
+        Task task = taskServicePort.createTask("CLI Task", "Created from CLI");
         System.out.println("Created task: " + task.getId());
     }
 }
